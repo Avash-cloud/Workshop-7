@@ -1,0 +1,44 @@
+﻿@page "/monkeys"
+
+@using Workshop_7.Models
+
+<h2>Monkey List</h2>
+
+@if (monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <div class="monkey-list">
+        @foreach (var monkey in monkeys)
+        {
+            <div class="monkey-card">
+                <img src="@monkey.Image" width="150" style="border-radius: 10px;" />
+                <h3>@monkey.Name</h3>
+                <p>@monkey.Location</p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    List<Monkey> monkeys = new()
+    {
+        new Monkey {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+        },
+        new Monkey {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+        },
+        new Monkey {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+        }
+    };
+}
